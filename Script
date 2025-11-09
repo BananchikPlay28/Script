@@ -1,0 +1,56 @@
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+local Window = Rayfield:CreateWindow({
+   Name = "[🎃] Boomerang Tower 🌀",
+   Icon = 0, -- Icon in Topbar. Can use Lucide Icons (string) or Roblox Image (number). 0 to use no icon (default).
+   LoadingTitle = "[🎃] Boomerang Tower 🌀",
+   LoadingSubtitle = "by BananchikPlay28",
+   ConfigurationSaving = {
+      Enabled = true,
+   }
+})
+
+local Tab = Window:CreateTab("Main", nil) -- Title, Image
+local Section = Tab:CreateSection("Halloween")
+local Button = Tab:CreateButton({
+   Name = "Auto farm candy (reset to disable)",
+   Callback = function()
+   local locations = {
+    CFrame.new(-654.25830078125, 364.4392395019531, 972.2562255859375),
+    CFrame.new(-652.7913208007812, 364.4392395019531, 926.0825805664062),
+    CFrame.new(-704.2119140625, 364.4392395019531, 935.7703857421875),
+	CFrame.new(-694.2056884765625, 364.4392395019531, 997.464111328125),
+	CFrame.new(-681.8203125, 364.4392395019531, 1014.629150390625),
+	CFrame.new(-636.811767578125, 364.4392395019531, 1008.875244140625),
+	CFrame.new(-682.3478393554688, 414.4392395019531, 1020.6240234375),
+	CFrame.new(-637.1229248046875, 414.4392395019531, 995.2071533203125),
+	CFrame.new(-636.7900390625, 405.939208984375, 905.9269409179688),
+	CFrame.new(-734.353515625, 465.4392395019531, 1014.6968994140625),
+	CFrame.new(-753.33349609375, 464.7829895019531, 905.6123657226562),
+	CFrame.new(-641.202392578125, 551.439208984375, 905.8478393554688),
+	CFrame.new(-672.9058227539062, 501.4392395019531, 1020.8118896484375),
+	CFrame.new(-634.0951538085938, 501.4392395019531, 932.9111938476562),
+	CFrame.new(-637.153564453125, 464.7829895019531, 902.71240234375),
+	CFrame.new(-697.00244140625, 597.439208984375, 905.8861083984375),
+	CFrame.new(-757.9014892578125, 666.439208984375, 1017.0918579101562),
+	CFrame.new(-580.0820922851562, 666.439208984375, 1024.235595703125),
+	CFrame.new(-757.8287963867188, 765.439208984375, 1017.1868286132812),
+	CFrame.new(-661.9456176757812, 765.439208984375, 1017.2756958007812),
+	CFrame.new(-715.04443359375, 785.4389038085938, 941.4902954101562),
+	CFrame.new(-689.47705078125, 816.439208984375, 1022.4788818359375),
+	CFrame.new(-636.08056640625, 816.439208984375, 906.9273071289062),
+	CFrame.new(-742.2283325195312, 838.939208984375, 960.5397338867188),
+    -- Add more locations as needed
+}
+
+local player = game.Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local humanoidRootPart = character:WaitForChild("HumanoidRootPart")
+
+local index = 1
+while true do
+    humanoidRootPart.CFrame = locations[index]
+    index = index % #locations + 1 -- cycle through locations
+    wait(0.05)
+end
+   end,
+})
